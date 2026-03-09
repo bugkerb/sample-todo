@@ -109,9 +109,8 @@ export default function Home() {
                 className={`flex-1 ${
                   todo.completed ? "text-slate-400 line-through" : "text-slate-800"
                 }`}
-              >
-                {todo.text}
-              </span>
+                dangerouslySetInnerHTML={{ __html: todo.text }}
+              />
               <button
                 onClick={() => removeTodo(todo.id)}
                 className="rounded-md px-2 py-1 text-sm text-red-600 transition hover:bg-red-50"
