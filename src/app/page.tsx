@@ -26,6 +26,7 @@ export default function Home() {
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+    console.log(todos);
   }, [todos]);
 
   const remaining = useMemo(
@@ -110,7 +111,7 @@ export default function Home() {
                   todo.completed ? "text-slate-400 line-through" : "text-slate-800"
                 }`}
               >
-                {todo.text}
+                <p dangerouslySetInnerHTML={{ __html: todo.text }} />
               </span>
               <button
                 onClick={() => removeTodo(todo.id)}
